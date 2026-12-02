@@ -1,0 +1,90 @@
+=== TEST 1: scaffold demo_skill, fill placeholders, lint -> expect PASS ===
+Created skill scaffold: /tmp/sf-smoke/scratch/demo_skill
+  /tmp/sf-smoke/scratch/demo_skill/SKILL.md
+  /tmp/sf-smoke/scratch/demo_skill/skill.yaml
+Next: replace every placeholder marker in SKILL.md, then run lint_skill.py on the folder.
+0
+no TODO markers remain in filled copy
+PASS: SKILL.md exists
+PASS: SKILL.md starts with '# '
+PASS: SKILL.md has at least 3 '## ' sections
+PASS: SKILL.md length is 40-600 lines
+PASS: no TODO markers left in SKILL.md
+PASS: skill.yaml exists
+PASS: skill.yaml has field 'name'
+PASS: skill.yaml has field 'title'
+PASS: skill.yaml has field 'description'
+PASS: skill.yaml has field 'category'
+PASS: skill.yaml has field 'include_in_prompt'
+PASS: skill.yaml name matches folder name
+PASS: skill.yaml description is 40-300 chars
+PASS: no TODO markers left in skill.yaml
+RESULT: PASS (all checks passed)
+exit=0
+
+=== TEST 2: lint raw scaffold (with placeholders) -> expect FAIL naming TODO check ===
+PASS: SKILL.md exists
+PASS: SKILL.md starts with '# '
+PASS: SKILL.md has at least 3 '## ' sections
+PASS: SKILL.md length is 40-600 lines
+FAIL: no TODO markers left in SKILL.md — found TODO marker(s) in SKILL.md
+PASS: skill.yaml exists
+PASS: skill.yaml has field 'name'
+PASS: skill.yaml has field 'title'
+PASS: skill.yaml has field 'description'
+PASS: skill.yaml has field 'category'
+PASS: skill.yaml has field 'include_in_prompt'
+PASS: skill.yaml name matches folder name
+PASS: skill.yaml description is 40-300 chars
+PASS: no TODO markers left in skill.yaml
+RESULT: FAIL (1 check(s) failed)
+exit=1
+
+=== TEST 3: lint copy with skill.yaml deleted -> expect FAIL naming missing file ===
+PASS: SKILL.md exists
+PASS: SKILL.md starts with '# '
+PASS: SKILL.md has at least 3 '## ' sections
+PASS: SKILL.md length is 40-600 lines
+PASS: no TODO markers left in SKILL.md
+FAIL: skill.yaml exists — missing file: /tmp/sf-smoke/no-yaml/demo_skill/skill.yaml
+RESULT: FAIL (1 check(s) failed)
+exit=1
+
+=== TEST 4: install passing demo into scratch custom-skills, re-lint installed copy -> expect PASS ===
+/tmp/sf-smoke/custom-skills/demo_skill:
+SKILL.md
+skill.yaml
+PASS: SKILL.md exists
+PASS: SKILL.md starts with '# '
+PASS: SKILL.md has at least 3 '## ' sections
+PASS: SKILL.md length is 40-600 lines
+PASS: no TODO markers left in SKILL.md
+PASS: skill.yaml exists
+PASS: skill.yaml has field 'name'
+PASS: skill.yaml has field 'title'
+PASS: skill.yaml has field 'description'
+PASS: skill.yaml has field 'category'
+PASS: skill.yaml has field 'include_in_prompt'
+PASS: skill.yaml name matches folder name
+PASS: skill.yaml description is 40-300 chars
+PASS: no TODO markers left in skill.yaml
+RESULT: PASS (all checks passed)
+exit=0
+
+=== BONUS: lint installed skill-forge itself (~/workspace/custom-skills/skill_forge) -> expect PASS ===
+PASS: SKILL.md exists
+PASS: SKILL.md starts with '# '
+PASS: SKILL.md has at least 3 '## ' sections
+PASS: SKILL.md length is 40-600 lines
+PASS: no TODO markers left in SKILL.md
+PASS: skill.yaml exists
+PASS: skill.yaml has field 'name'
+PASS: skill.yaml has field 'title'
+PASS: skill.yaml has field 'description'
+PASS: skill.yaml has field 'category'
+PASS: skill.yaml has field 'include_in_prompt'
+PASS: skill.yaml name matches folder name
+PASS: skill.yaml description is 40-300 chars
+PASS: no TODO markers left in skill.yaml
+RESULT: PASS (all checks passed)
+exit=0

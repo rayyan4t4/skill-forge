@@ -1,0 +1,5 @@
+name: skill_forge
+title: Skill Forge
+description: Create a new Muse custom skill in the local SKILL.md plus skill.yaml format: interview, scaffold, write checkable rules, lint until clean, install, and smoke-check.
+category: Work and knowledge
+include_in_prompt: false
